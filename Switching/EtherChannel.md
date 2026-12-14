@@ -188,3 +188,25 @@ write memory
 ```
 
 ---
+## 8. Layer 3 EtherChannel (Routed Port Channel)
+
+A **Layer 3 EtherChannel** bundles multiple physical interfaces on a **Layer 3 (Multilayer) Switch** or **Router** into **one single logical routed interface** (`Port-channel`) with an **IP address** assigned directly to it.
+
+### Key Points
+* **Supported Devices:** Works only on **Layer 3 (Multilayer) Switches** and **Routers** (not on Layer 2-only switches like the Cisco 2960).
+* **No Spanning Tree (STP):** Because the link operates at Layer 3 (`no switchport`), **STP does not run** on a Layer 3 EtherChannel.
+* **Routing Protocols:** You can run static routes or dynamic routing protocols (such as **OSPF** or **EIGRP**) directly over the `Port-channel` interface.
+* **Critical Configuration Rule:** You must convert the physical member interfaces to routed ports using **`no switchport`** *before* adding them to the `channel-group`, and assign the **IP address** to the logical `Port-channel` interface (never to the physical ports).
+
+## 9. Difference Between Layer 2 & Layer 3 EtherChannel
+
+| Feature | Layer 2 EtherChannel | Layer 3 EtherChannel |
+| :--- | :--- | :--- |
+| **OSI Layer** | **Layer 2** (Data Link) | **Layer 3** (Network) |
+| **Supported Devices** | Layer 2 switches & Multilayer switches | Multilayer (Layer 3) switches & Routers |
+| **Port Mode Command** | `switchport` (`access` or `trunk`) | `no switchport` (Routed port) |
+| **IP Address** | **None** (`unassigned`) | **Assigned directly** to `interface port-channel` |
+| **Spanning Tree (STP)** | **Runs** on `Port-channel` (treated as 1 link) | **Disabled** (STP does not run on routed ports) |
+| **How Traffic Forwards** | Uses **MAC Address Table** & **802.1Q VLAN tags** | Uses **IP Routing Table** (Static / OSPF / EIGRP) |
+| **Common Use Case** | Access Switch ↔ Distribution Switch trunks | Distribution Switch ↔ Core Switch / Router links |
+| **`show etherchannel summary` Flag** | **`SU`** (`S` = Layer 2, `U` = In Use) | **`RU`** (`R` = Layer 3, `U` = In Use) |
